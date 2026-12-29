@@ -18,7 +18,8 @@ def bundle():
         src = ROOT / "skills" / name
         entries = {Path("SKILL.md"): (src / "SKILL.md").read_bytes(),
                    Path("agents/openai.yaml"): (src / "agents/openai.yaml").read_bytes()}
-        for rel in ("references/guide-en.md", "scripts/check_structure.py"):
+        for rel in ("references/guide-en.md", "references/latex-zh.md",
+                    "scripts/check_structure.py", "scripts/check_tex.py"):
             entries[Path(rel)] = (src / rel).read_bytes()
         entries[Path("LICENSE")] = (ROOT / "LICENSE").read_bytes()
         files[name] = entries

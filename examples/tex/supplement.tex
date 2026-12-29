@@ -1,0 +1,55 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setlength{\parskip}{3pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Supplementary Material}\\[5pt]
+{\large Thermal relaxation across a conducting contact}
+\end{center}
+\section*{Entropy production at the contact}
+Let $t$ denote time and $T_i(t)>0$ the uniform absolute temperature of body $i=1,2$.
+Its constant heat capacity at fixed volume is $C_i>0$.
+Each body stays in internal equilibrium.
+Let $S_i(t)$ be its thermodynamic entropy at time $t$.
+At fixed volume and composition the equilibrium entropy change per unit temperature is $C_i/T_i$.
+Integration from the initial state yields
+\begin{equation}
+\label{eq:entropy}
+S_i(t)-S_i(0)=\int_{T_i(0)}^{T_i(t)}\frac{C_i}{T}\,dT
+=C_i\ln\frac{T_i(t)}{T_i(0)}.
+\end{equation}
+A dot denotes differentiation with respect to time.
+Let $P(t)$ be the heat flow rate from body 1 to body 2, with this direction taken as positive.
+The entropy of the isolated pair is $S=S_1+S_2$.
+Differentiating Eq.\eqref{eq:entropy} and using Eq.(3) in the main text gives
+\begin{equation}
+\label{eq:rate}
+\dot S=\frac{C_1\dot T_1}{T_1}+\frac{C_2\dot T_2}{T_2}
+=-\frac{P}{T_1}+\frac{P}{T_2}
+=\frac{-PT_2+PT_1}{T_1T_2}.
+\end{equation}
+The thermal conductance $G>0$ is the heat flow rate per unit temperature difference.
+Substituting Eq.(2) of the main text into Eq.\eqref{eq:rate} gives
+\begin{equation}
+\label{eq:production}
+\dot S=\frac{G(T_1-T_2)(T_1-T_2)}{T_1T_2}
+=\frac{G(T_1^2-2T_1T_2+T_2^2)}{T_1T_2}
+=\frac{G(T_1-T_2)^2}{T_1T_2}\geq 0.
+\end{equation}
+The denominator is positive.
+Equality holds precisely when the temperatures coincide.
+
+\section*{Time dependence}
+Write $\Delta(t)=T_1(t)-T_2(t)$ for the temperature difference.
+Its ordinary differential equation(ODE) is Eq.(5) in the main text.
+The ODE has the solution in Eq.(7) of the main text with decay rate $\gamma=G(C_1^{-1}+C_2^{-1})$.
+Hence Eq.\eqref{eq:production} becomes
+\begin{equation}
+\label{eq:production-time}
+\dot S(t)=\frac{G\Delta(0)^2e^{-2\gamma t}}{T_1(t)T_2(t)}.
+\end{equation}
+The temperatures in Eq.(10) of the main text approach the same positive mean.
+The denominator therefore approaches a positive constant, and the entropy production rate tends to zero.
+\end{document}

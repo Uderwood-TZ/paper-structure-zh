@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\DeclareCaptionLabelFormat{tight}{#1#2}
+\captionsetup[figure]{name=Fig.,labelformat=tight,labelsep=period,font=small}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Thermal relaxation across a conducting contact}
+\end{center}
+
+\begin{abstract}
+Heat exchange drives bodies toward a common temperature, but energy conservation alone leaves the rate of approach undetermined.
+We find this rate by tracking the temperature difference in an isolated pair of bodies.
+A linear law for heat flow gives an ordinary differential equation(ODE) for the difference.
+The ODE predicts exponential decay for positive constant heat capacities and conductance.
+The conserved energy fixes the common temperature as a weighted mean of the initial temperatures.
+The result separates the role of the contact in setting the rate from that of the heat capacities in setting the final temperature.
+\end{abstract}
+
+\section{Introduction}
+The time needed for objects in thermal contact to reach a prescribed temperature tolerance matters in thermal measurements.
+Here the tolerance limits the absolute difference between their temperatures.
+
+In an isolated pair, the total internal energy stays constant.
+This fixes the final temperature if the bodies reach thermal equilibrium.
+It leaves the time needed to reach the tolerance open.
+
+The temperature difference measures the departure from thermal equilibrium.
+When the heat flow rate is proportional to this difference, the energy balances give a closed ordinary differential equation(ODE) for it.
+
+In this paper, we solve the ODE and recover the temperature of each body.
+We show how the thermal conductance of the contact sets the decay rate for given heat capacities.
+
+Section~\ref{sec:balance} derives the conserved mean.
+Section~\ref{sec:decay} gives the temperature histories and the time to reach the tolerance.
+Section~\ref{sec:end} states the consequence for selecting the contact.
+
+\section{Energy balance}\label{sec:balance}
+The rigid bodies in Fig.\ref{fig:contact} exchange heat only through a contact with negligible heat capacity.
+Each body has a uniform absolute temperature $T_i(t)>0$ at time $t\geq 0$, where $i=1,2$.
+Its constant heat capacity $C_i>0$ is the change in internal energy per unit rise in temperature at fixed volume.
+Let $U_i(t)$ denote its internal energy relative to a common reference temperature $T_\ast>0$.
+Integrating the heat capacity gives
+\begin{equation}
+\label{eq:energy}
+U_i(t)=\int_{T_\ast}^{T_i(t)} C_i\,dT=C_i[T_i(t)-T_\ast].
+\end{equation}
+The signed heat flow rate $P(t)$ is positive from body 1 to body 2.
+Let $G>0$ be the constant heat flow rate per unit temperature difference.
+The linear contact law is
+\begin{equation}
+\label{eq:power}
+P(t)=G[T_1(t)-T_2(t)].
+\end{equation}
+A dot denotes differentiation with respect to time.
+The energy balances and Eq.\eqref{eq:energy} give
+\begin{equation}
+\label{eq:balance}
+\dot U_1=C_1\dot T_1=-P,\qquad \dot U_2=C_2\dot T_2=P.
+\end{equation}
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(116,14)
+\put(1,1){\framebox(34,12){$T_1(t),\ C_1$}}
+\put(81,1){\framebox(34,12){$T_2(t),\ C_2$}}
+\put(35,7){\vector(1,0){46}}
+\put(50,8){\makebox(16,5){$P(t)$}}
+\put(50,1){\makebox(16,5){$G$}}
+\end{picture}
+\caption{The arrow defines the positive direction of heat transfer.}\label{fig:contact}
+\end{figure}
+
+Adding the balances gives $d(U_1+U_2)/dt=-P+P=0$.
+The reference terms cancel between the initial and current energies.
+The conserved temperature mean $\overline T$ is
+\begin{equation}
+\label{eq:mean}
+\overline T=\frac{C_1T_1(t)+C_2T_2(t)}{C_1+C_2}
+           =\frac{C_1T_1(0)+C_2T_2(0)}{C_1+C_2}.
+\end{equation}
+
+\section{Relaxation time}\label{sec:decay}
+Define the signed temperature difference by $\Delta(t)=T_1(t)-T_2(t)$.
+Substitution of Eq.\eqref{eq:power} and Eq.\eqref{eq:balance} gives
+\begin{equation}
+\label{eq:delta}
+\dot\Delta=\dot T_1-\dot T_2=-\frac{P}{C_1}-\frac{P}{C_2}
+=-\frac{G}{C_1}\Delta-\frac{G}{C_2}\Delta.
+\end{equation}
+The decay rate $\gamma=G(C_1^{-1}+C_2^{-1})$ is positive and has units of inverse time.
+Multiplication by the integrating factor $e^{\gamma t}$ gives
+\begin{equation}
+\label{eq:factor}
+\frac{d}{dt}(e^{\gamma t}\Delta)=\gamma e^{\gamma t}\Delta+e^{\gamma t}\dot\Delta
+=e^{\gamma t}(\gamma\Delta-\gamma\Delta)=0.
+\end{equation}
+Integration from the initial time yields
+\begin{equation}
+\label{eq:solution}
+\Delta(t)=\Delta(0)e^{-\gamma t}.
+\end{equation}
+Subtracting the mean in Eq.\eqref{eq:mean} from each temperature gives
+\begin{equation}
+\label{eq:expand}
+(C_1+C_2)(T_1-\overline T)=C_1T_1+C_2T_1-C_1T_1-C_2T_2=C_2\Delta,
+\end{equation}
+\begin{equation}
+\label{eq:other}
+(C_1+C_2)(T_2-\overline T)=C_1T_2+C_2T_2-C_1T_1-C_2T_2=-C_1\Delta.
+\end{equation}
+Using Eq.\eqref{eq:solution} in Eq.\eqref{eq:expand} and Eq.\eqref{eq:other} gives
+\begin{equation}
+\label{eq:temps}
+T_1(t)=\overline T+\frac{C_2\Delta(0)e^{-\gamma t}}{C_1+C_2},\qquad
+T_2(t)=\overline T-\frac{C_1\Delta(0)e^{-\gamma t}}{C_1+C_2}.
+\end{equation}
+Each temperature lies between its initial value and the positive mean.
+Both converge to that mean.
+The entropy production rate in Eq.(S3) of the Supplementary Material is positive until the temperatures agree.
+
+Let $\varepsilon>0$ be the maximum allowed absolute temperature difference.
+Define $t_\varepsilon$ as the earliest nonnegative time at which $|\Delta(t)|\leq\varepsilon$.
+If $|\Delta(0)|\leq\varepsilon$, then $t_\varepsilon=0$.
+Otherwise the magnitude in Eq.\eqref{eq:solution} decreases strictly.
+At the first crossing, $e^{-\gamma t_\varepsilon}=\varepsilon/|\Delta(0)|$, so
+\begin{equation}
+\label{eq:time}
+t_\varepsilon=\frac{1}{\gamma}\ln\frac{|\Delta(0)|}{\varepsilon}.
+\end{equation}
+
+\section{Conclusion}\label{sec:end}
+In this paper, we derived the decay of the temperature difference for an isolated pair with a linear thermal contact.
+For fixed initial temperatures and heat capacities, Eq.\eqref{eq:time} gives the time needed to reach a tighter tolerance than the initial difference.
+Increasing the conductance shortens this time while leaving the final temperature unchanged.
+\end{document}

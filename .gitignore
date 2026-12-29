@@ -2,3 +2,8 @@ __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
+/examples/tex/*.aux
+/examples/tex/*.log
+/examples/tex/*.pdf
+/examples/tex/*.out
+/examples/tex/*.synctex.gz

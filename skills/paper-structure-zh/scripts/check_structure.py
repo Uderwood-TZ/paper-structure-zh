@@ -25,6 +25,20 @@ def sentences(text):
     return len(ends), bool(ends and not clean[ends[-1].end():].strip())
 
 
+def content_checks(abstract, introduction):
+    errors = []
+    # Review literal numbers and common written quantities. Identifiers may trigger a warning.
+    numeric = (r"\d|[%％‰]|百分之|[零〇一二两三四五六七八九十百千万亿]+(?:倍|次|个|台|组|秒|小时|毫米|样本)"
+               r"|\b(?:zero|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|percent)\b")
+    if re.search(numeric, abstract.replace(r"\%", "%"), flags=re.I):
+        errors.append("abstract: review numerical value / 摘要请删去具体数值")
+    formula = (r"(?<!\\)\$|(?<!\\)\\[\[(]|\\begin\s*\{(?:equation|align|gather|math|displaymath|multline)"
+               r"|[=≤≥≈∑∫]|\\(?:frac|sum|int|sqrt)\b")
+    if re.search(formula, introduction):
+        errors.append("introduction: review formula / 引言请改用文字")
+    return errors
+
+
 def inspect(text):
     errors = []
     data = {}
@@ -35,6 +49,7 @@ def inspect(text):
             if section in data:
                 errors.append(f"{section}: duplicate heading")
             data[section] = paragraphs(content)
+    errors += content_checks(" ".join(data.get("abstract", [])), " ".join(data.get("introduction", [])))
     for i, line in enumerate(text.splitlines(), 1):
         if re.search(r"[?？]", line):
             errors.append(f"line {i}: review question mark / 请核对问号")
@@ -67,7 +82,7 @@ def main():
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1
-    print("OK | 6 sentences | 5 paragraphs | 1 paragraph | 2 openings | 0 question marks")
+    print("OK | 6 sentences | 5 paragraphs | 1 paragraph | 2 openings | no flagged numbers, formulas or question marks")
     return 0
 
 

@@ -10,8 +10,8 @@ zh = (ROOT / "examples/zh.md").read_text(encoding="utf-8")
 
 class Structure(unittest.TestCase):
     def test_examples(self):
-        for text in (en, zh, en.replace("large", "large, e.g. 1.0,"),
-                     en.replace("simple", "basic").replace("a large", "a sufficiently large")):
+        for text in (en, zh, en.replace("the sum", "the sum of all readings"),
+                     en.replace("Section 2", "Section 2.1")):
             self.assertEqual(check(text), [])
 
     def test_sentence_count(self):
@@ -33,3 +33,16 @@ class Structure(unittest.TestCase):
 
     def test_question_marks_anywhere(self):
         self.assertEqual(len(check("# Why?\n" + zh + "\n## 讨论\n为什么？")), 2)
+
+    def test_abstract_values(self):
+        for old, new in (("paired sensors", "two sensors"), ("a poor", "a 3.5%"), ("a poor", "a ２０％")):
+            self.assertTrue(any("numerical" in e for e in check(en.replace(old, new))))
+        for number in ("两台", "百分之五", "2.4", "$0<a<1$"):
+            self.assertTrue(any("numerical" in e for e in check(zh.replace("交换读数", number))))
+
+    def test_introduction_math(self):
+        for expr in ("$a$", r"\(x\)", r"\[x\]", r"\begin{equation}x\end{equation}", "x=3"):
+            self.assertTrue(any("formula" in e for e in check(en.replace("Paired sensors", expr))))
+
+    def test_other_sections_keep_numeric_detail(self):
+        self.assertEqual(check(zh + "准确的权重为 $1/2$。"), [])
