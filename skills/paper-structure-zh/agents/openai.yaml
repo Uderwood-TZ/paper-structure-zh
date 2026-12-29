@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文写作结构"
+  short_description: "按六句摘要、五段引言和单段结论组织论文，保留证据和适用条件。"
+  default_prompt: "用 $paper-structure-zh 按已有材料撰写论文引言，保留证据与引文。"
